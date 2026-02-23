@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PulseForge CRM – Lead Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0015;
+      --surface: #140b2b;
+      --surface-hover: #1e1540;
+      --border: #5b3a9c55;
+      --text: #f5f0ff;
+      --text-dim: #c4b5fd;
+      --neon-purple: #b967ff;
+      --neon-cyan: #00f0ff;
+      --neon-magenta: #ff2ed4;
+      --green: #00ff9d;
+      --red: #ff4d6d;
+      --radius: 16px;
+      --glow: 0 0 32px rgba(185,103,255,0.6);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(20,11,43,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.3rem 3.2rem;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px var(--glow);
+    }
+
+    aside {
+      position: fixed;
+      left: 0;
+      top: 80px;
+      bottom: 0;
+      width: 260px;
+      background: rgba(20,11,43,0.96);
+      border-right: 1px solid var(--border);
+      padding: 2.4rem 1.5rem;
+      overflow-y: auto;
+      z-index: 150;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 1.1rem 1.5rem;
+      border-radius: 14px;
+      margin: 0.6rem 0;
+      transition: all 0.4s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(185,103,255,0.25);
+      color: white;
+      box-shadow: var(--glow);
+      transform: translateX(6px) scale(1.04);
+    }
+
+    main {
+      margin-left: 260px;
+      padding: 3.2rem 4rem;
+      max-width: 1600px;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 900;
+      margin-bottom: 3.2rem;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px var(--glow);
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      margin-bottom: 2.8rem;
+      transition: all 0.4s;
+      box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--glow);
+      border-color: var(--neon-purple);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin-bottom: 3rem;
+      justify-content: center;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1.1rem 2rem;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s;
+      box-shadow: var(--glow);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 0 40px var(--glow);
+    }
+
+    .btn.call    { background: var(--green); }
+    .btn.whatsapp { background: #25d366; }
+    .btn.note    { background: var(--yellow); color:#111; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .info-item .label {
+      color: var(--text-dim);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline {
+      margin-top: 3rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 3rem;
+      padding-bottom: 2.5rem;
+      border-left: 2px dashed var(--border);
+    }
+
+    .timeline-item:last-child { border-left: none; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -10px;
+      top: 10px;
+      width: 20px;
+      height: 20px;
+      background: var(--neon-purple);
+      border-radius: 50%;
+      box-shadow: var(--glow);
+    }
+
+    #noteInput {
+      width: 100%;
+      padding: 1.2rem;
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      resize: vertical;
+      min-height: 100px;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PulseForge CRM</div>
+  <div style="display:flex; align-items:center; gap:2.5rem;">
+    <i class="fas fa-bell" style="font-size:1.7rem; color:var(--text-dim); cursor:pointer;"></i>
+    <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--neon-purple),var(--neon-magenta));border-radius:50%;box-shadow:var(--glow);"></div>
+  </div>
+</header>
+
+<aside>
+  <ul style="list-style:none;">
+    <li><a href="dashboard.html" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+    <li><a href="leads-listing.html" class="nav-link"><i class="fas fa-list-ul"></i> Leads Listing</a></li>
+    <li><a href="lead-details.html" class="nav-link active"><i class="fas fa-user-circle"></i> Lead Details</a></li>
+    <li><a href="lead-management.html" class="nav-link"><i class="fas fa-tasks"></i> Lead Management</a></li>
+  </ul>
+</aside>
+
+<main>
+  <h1 id="leadName">Lead Details</h1>
+
+  <div class="actions">
+    <button class="btn call" id="callBtn"><i class="fas fa-phone"></i> Call Now</button>
+    <button class="btn whatsapp" id="whatsappBtn"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+    <button class="btn note" id="addNoteBtn"><i class="fas fa-sticky-note"></i> Add Note</button>
+  </div>
+
+  <div class="card">
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="label">Phone</div>
+        <span id="leadPhone"></span>
+      </div>
+      <div class="info-item">
+        <div class="label">Email</div>
+        <span id="leadEmail">customer@example.com</span>
+      </div>
+      <div class="info-item">
+        <div class="label">Car Interested</div>
+        <span id="leadCar"></span>
+      </div>
+      <div class="info-item">
+        <div class="label">Budget Range</div>
+        ₹18–22 Lakh
+      </div>
+      <div class="info-item">
+        <div class="label">Lead Source</div>
+        Facebook Lead Ad – Diwali Campaign
+      </div>
+      <div class="info-item">
+        <div class="label">Current Status</div>
+        <span id="leadStatusBadge" class="status-badge status-hot">Hot</span>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <h2 style="margin-bottom:1.6rem">Activity Timeline</h2>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <strong>Call Attempted – No answer</strong> <small>2 hours ago</small>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <strong>Lead Received</strong> <small>1 day ago</small>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <strong>Note: Interested in white color + sunroof</strong> <small>Yesterday</small>
+      </div>
+    </div>
+
+    <textarea id="noteInput" placeholder="Type your note here and click 'Add Note'..."></textarea>
+  </div>
+</main>
+
+<script>
+// Load lead data from URL
+const params = new URLSearchParams(window.location.search);
+const name  = params.get('name')  || 'Unknown Lead';
+const phone = params.get('phone') || 'Not provided';
+const car   = params.get('car')   || 'Not provided';
+const status = params.get('status') || 'hot';
+
+document.getElementById('leadName').textContent = `Lead Details – ${name}`;
+document.getElementById('leadPhone').textContent = phone;
+document.getElementById('leadCar').textContent = car;
+
+const badge = document.getElementById('leadStatusBadge');
+badge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+badge.className = `status-badge status-${status}`;
+
+// Call Now
+document.getElementById('callBtn').addEventListener('click', () => {
+  const cleanPhone = phone.replace(/\D/g, '');
+  if (cleanPhone) {
+    window.location.href = `tel:${cleanPhone}`;
+  } else {
+    alert("Phone number not available");
+  }
+});
+
+// WhatsApp
+document.getElementById('whatsappBtn').addEventListener('click', () => {
+  const cleanPhone = phone.replace(/\D/g, '');
+  const message = `Hello ${name}, this is from HSR Motors. Regarding your interest in ${car}. How can we help you today?`;
+  if (cleanPhone.length >= 10) {
+    const url = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  } else {
+    alert("Valid phone number not available for WhatsApp");
+  }
+});
+
+// Add Note
+document.getElementById('addNoteBtn').addEventListener('click', () => {
+  const noteText = document.getElementById('noteInput').value.trim();
+  if (!noteText) return alert("Please type a note first");
+
+  const timeline = document.getElementById('timeline');
+  const item = document.createElement('div');
+  item.className = 'timeline-item';
+  item.innerHTML = `
+    <div class="timeline-dot"></div>
+    <strong>Note Added</strong> <small>Just now</small><br>
+    ${noteText}
+  `;
+  timeline.appendChild(item);
+  document.getElementById('noteInput').value = '';
+  item.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PulseForge CRM – Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0015;
+      --surface: #140b2b;
+      --surface-hover: #1e1540;
+      --border: #5b3a9c55;
+      --text: #f5f0ff;
+      --text-dim: #c4b5fd;
+      --neon-purple: #b967ff;
+      --neon-cyan: #00f0ff;
+      --neon-magenta: #ff2ed4;
+      --green: #00ff9d;
+      --red: #ff4d6d;
+      --radius: 16px;
+      --glow: 0 0 32px rgba(185,103,255,0.6);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(20,11,43,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.3rem 3.2rem;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px var(--glow);
+    }
+
+    aside {
+      position: fixed;
+      left: 0;
+      top: 80px;
+      bottom: 0;
+      width: 260px;
+      background: rgba(20,11,43,0.96);
+      border-right: 1px solid var(--border);
+      padding: 2.4rem 1.5rem;
+      overflow-y: auto;
+      z-index: 150;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 1.1rem 1.5rem;
+      border-radius: 14px;
+      margin: 0.6rem 0;
+      transition: all 0.4s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(185,103,255,0.25);
+      color: white;
+      box-shadow: var(--glow);
+      transform: translateX(6px) scale(1.04);
+    }
+
+    main {
+      margin-left: 260px;
+      padding: 3.2rem 4rem;
+      max-width: 1600px;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 900;
+      margin-bottom: 3.2rem;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px var(--glow);
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      margin-bottom: 2.8rem;
+      transition: all 0.4s;
+      box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--glow);
+      border-color: var(--neon-purple);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .kpi-value {
+      font-size: 3.8rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.8rem;
+      padding: 4rem 1rem;
+    }
+
+    .funnel-step {
+      width: 72%;
+      max-width: 540px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-magenta));
+      color: white;
+      padding: 2rem 3rem;
+      border-radius: 16px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.7rem;
+      box-shadow: var(--glow);
+      transition: all 0.4s;
+    }
+
+    .funnel-step:hover {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PulseForge CRM</div>
+  <div style="display:flex; align-items:center; gap:2.5rem;">
+    <i class="fas fa-bell" style="font-size:1.7rem; color:var(--text-dim); cursor:pointer;"></i>
+    <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--neon-purple),var(--neon-magenta));border-radius:50%;box-shadow:var(--glow);"></div>
+  </div>
+</header>
+
+<aside>
+  <ul style="list-style:none;">
+    <li><a href="dashboard.html" class="nav-link active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+    <li><a href="leads-listing.html" class="nav-link"><i class="fas fa-list-ul"></i> Leads Listing</a></li>
+    <li><a href="lead-details.html" class="nav-link"><i class="fas fa-user-circle"></i> Lead Details</a></li>
+    <li><a href="lead-management.html" class="nav-link"><i class="fas fa-tasks"></i> Lead Management</a></li>
+  </ul>
+</aside>
+
+<main>
+  <h1>Dashboard</h1>
+
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-value" style="color:var(--neon-purple)">284</div>
+      <div>New leads – this month</div>
+    </div>
+    <div class="card">
+      <div class="kpi-value" style="color:var(--green)">81%</div>
+      <div>Contact rate</div>
+    </div>
+    <div class="card">
+      <div class="kpi-value" style="color:var(--green)">78</div>
+      <div>Won this month</div>
+    </div>
+    <div class="card">
+      <div class="kpi-value" style="color:var(--red)">52</div>
+      <div>Lost this month</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:2rem">Conversion Funnel</h2>
+    <div class="funnel">
+      <div class="funnel-step">284 leads captured</div>
+      <div class="funnel-step" style="width:62%;">230 contacted</div>
+      <div class="funnel-step" style="width:50%;">164 qualified</div>
+      <div class="funnel-step" style="width:38%; background:linear-gradient(90deg,var(--green),#6ee7b7); color:#0f172a;">78 won</div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

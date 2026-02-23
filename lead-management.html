@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PulseForge CRM – Lead Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0015;
+      --surface: #140b2b;
+      --surface-hover: #1e1540;
+      --border: #5b3a9c55;
+      --text: #f5f0ff;
+      --text-dim: #c4b5fd;
+      --neon-purple: #b967ff;
+      --neon-cyan: #00f0ff;
+      --neon-magenta: #ff2ed4;
+      --green: #00ff9d;
+      --red: #ff4d6d;
+      --radius: 16px;
+      --glow: 0 0 32px rgba(185,103,255,0.6);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(20,11,43,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.3rem 3.2rem;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px var(--glow);
+    }
+
+    aside {
+      position: fixed;
+      left: 0;
+      top: 80px;
+      bottom: 0;
+      width: 260px;
+      background: rgba(20,11,43,0.96);
+      border-right: 1px solid var(--border);
+      padding: 2.4rem 1.5rem;
+      overflow-y: auto;
+      z-index: 150;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 1.1rem 1.5rem;
+      border-radius: 14px;
+      margin: 0.6rem 0;
+      transition: all 0.4s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(185,103,255,0.25);
+      color: white;
+      box-shadow: var(--glow);
+      transform: translateX(6px) scale(1.04);
+    }
+
+    main {
+      margin-left: 260px;
+      padding: 3.2rem 4rem;
+      max-width: 1600px;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 900;
+      margin-bottom: 3.2rem;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px var(--glow);
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      margin-bottom: 2.8rem;
+      transition: all 0.4s;
+      box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--glow);
+      border-color: var(--neon-purple);
+    }
+
+    .bulk-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin-bottom: 3rem;
+      justify-content: center;
+    }
+
+    .kanban {
+      display: flex;
+      gap: 1.8rem;
+      overflow-x: auto;
+      padding-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .kanban-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-width: 340px;
+      padding: 1.6rem;
+      transition: all 0.4s;
+      flex: 1 1 340px;
+    }
+
+    .kanban-col:hover {
+      box-shadow: var(--glow);
+    }
+
+    .col-header {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.6rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    .kanban-item {
+      background: rgba(30,41,59,0.5);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.2rem;
+      transition: all 0.4s;
+      position: relative;
+    }
+
+    .kanban-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--neon-purple);
+      box-shadow: var(--glow);
+    }
+
+    .status-change {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PulseForge CRM</div>
+  <div style="display:flex; align-items:center; gap:2.5rem;">
+    <i class="fas fa-bell" style="font-size:1.7rem; color:var(--text-dim); cursor:pointer;"></i>
+    <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--neon-purple),var(--neon-magenta));border-radius:50%;box-shadow:var(--glow);"></div>
+  </div>
+</header>
+
+<aside>
+  <ul style="list-style:none;">
+    <li><a href="dashboard.html" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+    <li><a href="leads-listing.html" class="nav-link"><i class="fas fa-list-ul"></i> Leads Listing</a></li>
+    <li><a href="lead-details.html" class="nav-link"><i class="fas fa-user-circle"></i> Lead Details</a></li>
+    <li><a href="lead-management.html" class="nav-link active"><i class="fas fa-tasks"></i> Lead Management</a></li>
+  </ul>
+</aside>
+
+<main>
+  <h1>Lead Management</h1>
+
+  <div class="bulk-controls">
+    <button style="background:var(--neon-purple); color:white; border:none; padding:1rem 2rem; border-radius:14px; font-weight:700; cursor:pointer; box-shadow:var(--glow);">Refresh Data</button>
+  </div>
+
+  <div class="kanban" id="kanbanBoard">
+    <!-- Columns will be populated by JS -->
+  </div>
+</main>
+
+<script>
+// Initial leads data (same as listing page)
+let leads = [
+  { id: 1, name: "Rahul Sharma", phone: "9876543210", car: "Creta SX (O) Knight", status: "hot", source: "Facebook Lead Ad" },
+  { id: 2, name: "Priya Patel", phone: "9123456789", car: "Verna SX (O)", status: "warm", source: "Google Ads" },
+  { id: 3, name: "Amit Kumar", phone: "9988776655", car: "Venue SX Turbo", status: "new", source: "Website Form" },
+  { id: 4, name: "Sneha Reddy", phone: "9012345678", car: "Alcazar Signature", status: "hot", source: "Instagram Lead" },
+  { id: 5, name: "Vikram Singh", phone: "8899776655", car: "Grand i10 Nios Sportz", status: "won", source: "Offline Walk-in" },
+  { id: 6, name: "Neha Gupta", phone: "7788996655", car: "Kia Seltos HTX", status: "lost", source: "Referral" },
+  { id: 7, name: "Karthik Rao", phone: "6677889900", car: "Hyundai Tucson Signature", status: "warm", source: "Google Search" },
+  { id: 8, name: "Ananya Iyer", phone: "5544332211", car: "MG Astor Savvy", status: "new", source: "Facebook Lead Ad" },
+  { id: 9, name: "Rohan Mehta", phone: "9871234567", car: "Toyota Urban Cruiser Hyryder", status: "hot", source: "Instagram" },
+  { id: 10, name: "Shreya Kapoor", phone: "8765432109", car: "Maruti Grand Vitara", status: "lost", source: "Website Enquiry" }
+];
+
+// Load saved changes from localStorage
+const savedLeads = localStorage.getItem('leadsData');
+if (savedLeads) {
+  leads = JSON.parse(savedLeads);
+}
+
+// Status groups
+const statusGroups = ['new', 'hot', 'warm', 'won', 'lost'];
+
+// Render kanban board
+function renderKanban() {
+  const board = document.getElementById('kanbanBoard');
+  board.innerHTML = '';
+
+  statusGroups.forEach(status => {
+    const col = document.createElement('div');
+    col.className = 'kanban-col';
+    col.dataset.status = status;
+
+    const header = document.createElement('div');
+    header.className = 'col-header';
+    header.innerHTML = `${status.charAt(0).toUpperCase() + status.slice(1)} <span class="count">(0)</span>`;
+
+    col.appendChild(header);
+
+    const filtered = leads.filter(l => l.status === status);
+    filtered.forEach(lead => {
+      const item = document.createElement('div');
+      item.className = 'kanban-item';
+      item.dataset.id = lead.id;
+      item.dataset.status = lead.status;
+
+      item.innerHTML = `
+        <strong>${lead.name}</strong><br>
+        <small>${lead.car} • ${lead.source}</small>
+        <select class="status-change">
+          <option value="">Change status</option>
+          <option value="new">New</option>
+          <option value="hot">Hot</option>
+          <option value="warm">Warm</option>
+          <option value="won">Won</option>
+          <option value="lost">Lost</option>
+        </select>
+      `;
+
+      // Change status event
+      item.querySelector('.status-change').addEventListener('change', function() {
+        if (!this.value) return;
+
+        const newStatus = this.value;
+        if (newStatus === lead.status) return;
+
+        // Update lead in data
+        const leadData = leads.find(l => l.id === lead.id);
+        leadData.status = newStatus;
+
+        // Save to localStorage
+        localStorage.setItem('leadsData', JSON.stringify(leads));
+
+        // Re-render board
+        renderKanban();
+      });
+
+      col.appendChild(item);
+    });
+
+    // Update count
+    header.querySelector('.count').textContent = `(${filtered.length})`;
+
+    board.appendChild(col);
+  });
+}
+
+// Initial render
+renderKanban();
+</script>
+
+</body>
+</html>

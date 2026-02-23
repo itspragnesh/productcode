@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PulseForge CRM – Leads Listing</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0015;
+      --surface: #140b2b;
+      --surface-hover: #1e1540;
+      --border: #5b3a9c55;
+      --text: #f5f0ff;
+      --text-dim: #c4b5fd;
+      --neon-purple: #b967ff;
+      --neon-cyan: #00f0ff;
+      --neon-magenta: #ff2ed4;
+      --green: #00ff9d;
+      --red: #ff4d6d;
+      --radius: 16px;
+      --glow: 0 0 32px rgba(185,103,255,0.6);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(20,11,43,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.3rem 3.2rem;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px var(--glow);
+    }
+
+    aside {
+      position: fixed;
+      left: 0;
+      top: 80px;
+      bottom: 0;
+      width: 260px;
+      background: rgba(20,11,43,0.96);
+      border-right: 1px solid var(--border);
+      padding: 2.4rem 1.5rem;
+      overflow-y: auto;
+      z-index: 150;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 1.1rem 1.5rem;
+      border-radius: 14px;
+      margin: 0.6rem 0;
+      transition: all 0.4s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(185,103,255,0.25);
+      color: white;
+      box-shadow: var(--glow);
+      transform: translateX(6px) scale(1.04);
+    }
+
+    main {
+      margin-left: 260px;
+      padding: 3.2rem 4rem;
+      max-width: 1600px;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 900;
+      margin-bottom: 3.2rem;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px var(--glow);
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      margin-bottom: 2.8rem;
+      transition: all 0.4s;
+      box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--glow);
+      border-color: var(--neon-purple);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-select, .filter-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 1rem 1.5rem;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      min-width: 200px;
+    }
+
+    .filter-input { flex: 1; min-width: 300px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 1.4rem 2rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30,41,59,0.6);
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+    }
+
+    tr {
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    tr:hover {
+      background: var(--surface-hover);
+    }
+
+    .status-badge {
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-width: 110px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .status-new    { background: #7c3aed; color:white; }
+    .status-hot    { background: #ec4899; color:white; }
+    .status-warm   { background: #eab308; color:#111827; }
+    .status-won    { background: #22c55e; color:white; }
+    .status-lost   { background: #ef4444; color:white; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PulseForge CRM</div>
+  <div style="display:flex; align-items:center; gap:2.5rem;">
+    <i class="fas fa-bell" style="font-size:1.7rem; color:var(--text-dim); cursor:pointer;"></i>
+    <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--neon-purple),var(--neon-magenta));border-radius:50%;box-shadow:var(--glow);"></div>
+  </div>
+</header>
+
+<aside>
+  <ul style="list-style:none;">
+    <li><a href="dashboard.html" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+    <li><a href="leads-listing.html" class="nav-link active"><i class="fas fa-list-ul"></i> Leads Listing</a></li>
+    <li><a href="lead-details.html" class="nav-link"><i class="fas fa-user-circle"></i> Lead Details</a></li>
+    <li><a href="lead-management.html" class="nav-link"><i class="fas fa-tasks"></i> Lead Management</a></li>
+  </ul>
+</aside>
+
+<main>
+  <h1>Leads Listing</h1>
+
+  <div class="filters">
+    <select class="filter-select" id="statusFilter">
+      <option value="">All statuses</option>
+      <option value="new">New</option>
+      <option value="hot">Hot</option>
+      <option value="warm">Warm</option>
+      <option value="won">Won</option>
+      <option value="lost">Lost</option>
+    </select>
+    <input type="text" class="filter-input" placeholder="Search name / phone / car..." id="searchInput">
+  </div>
+
+  <div class="card">
+    <table id="leadsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Car</th>
+          <th>Status</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-name="Rahul Sharma" data-phone="9876543210" data-car="Creta SX (O) Knight" data-status="hot">
+          <td>Rahul Sharma</td>
+          <td>98765 43210</td>
+          <td>Creta SX (O) Knight</td>
+          <td><span class="status-badge status-hot">Hot</span></td>
+          <td>Facebook Lead Ad</td>
+        </tr>
+        <tr data-name="Priya Patel" data-phone="9123456789" data-car="Verna SX (O)" data-status="warm">
+          <td>Priya Patel</td>
+          <td>91234 56789</td>
+          <td>Verna SX (O)</td>
+          <td><span class="status-badge status-warm">Warm</span></td>
+          <td>Google Ads</td>
+        </tr>
+        <tr data-name="Amit Kumar" data-phone="9988776655" data-car="Venue SX Turbo" data-status="new">
+          <td>Amit Kumar</td>
+          <td>99887 76655</td>
+          <td>Venue SX Turbo</td>
+          <td><span class="status-badge status-new">New</span></td>
+          <td>Website Form</td>
+        </tr>
+        <tr data-name="Sneha Reddy" data-phone="9012345678" data-car="Alcazar Signature" data-status="hot">
+          <td>Sneha Reddy</td>
+          <td>90123 45678</td>
+          <td>Alcazar Signature</td>
+          <td><span class="status-badge status-hot">Hot</span></td>
+          <td>Instagram Lead</td>
+        </tr>
+        <tr data-name="Vikram Singh" data-phone="8899776655" data-car="Grand i10 Nios Sportz" data-status="won">
+          <td>Vikram Singh</td>
+          <td>88997 76655</td>
+          <td>Grand i10 Nios Sportz</td>
+          <td><span class="status-badge status-won">Won</span></td>
+          <td>Offline Walk-in</td>
+        </tr>
+        <tr data-name="Neha Gupta" data-phone="7788996655" data-car="Kia Seltos HTX" data-status="lost">
+          <td>Neha Gupta</td>
+          <td>77889 96655</td>
+          <td>Kia Seltos HTX</td>
+          <td><span class="status-badge status-lost">Lost</span></td>
+          <td>Referral</td>
+        </tr>
+        <tr data-name="Karthik Rao" data-phone="6677889900" data-car="Hyundai Tucson Signature" data-status="warm">
+          <td>Karthik Rao</td>
+          <td>66778 89900</td>
+          <td>Hyundai Tucson Signature</td>
+          <td><span class="status-badge status-warm">Warm</span></td>
+          <td>Google Search</td>
+        </tr>
+        <tr data-name="Ananya Iyer" data-phone="5544332211" data-car="MG Astor Savvy" data-status="new">
+          <td>Ananya Iyer</td>
+          <td>55443 32211</td>
+          <td>MG Astor Savvy</td>
+          <td><span class="status-badge status-new">New</span></td>
+          <td>Facebook Lead Ad</td>
+        </tr>
+        <tr data-name="Rohan Mehta" data-phone="9871234567" data-car="Toyota Urban Cruiser Hyryder" data-status="hot">
+          <td>Rohan Mehta</td>
+          <td>98712 34567</td>
+          <td>Toyota Urban Cruiser Hyryder</td>
+          <td><span class="status-badge status-hot">Hot</span></td>
+          <td>Instagram</td>
+        </tr>
+        <tr data-name="Shreya Kapoor" data-phone="8765432109" data-car="Maruti Grand Vitara" data-status="lost">
+          <td>Shreya Kapoor</td>
+          <td>87654 32109</td>
+          <td>Maruti Grand Vitara</td>
+          <td><span class="status-badge status-lost">Lost</span></td>
+          <td>Website Enquiry</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+// Live filtering
+const statusFilter = document.getElementById('statusFilter');
+const searchInput  = document.getElementById('searchInput');
+const rows = document.querySelectorAll('#leadsTable tbody tr');
+
+function filterLeads() {
+  const statusVal = statusFilter.value.toLowerCase();
+  const searchVal = searchInput.value.toLowerCase();
+
+  rows.forEach(row => {
+    const status = row.dataset.status || '';
+    const text = row.textContent.toLowerCase();
+
+    const matchStatus = !statusVal || status === statusVal;
+    const matchSearch = !searchVal || text.includes(searchVal);
+
+    row.style.display = matchStatus && matchSearch ? '' : 'none';
+  });
+}
+
+statusFilter.addEventListener('change', filterLeads);
+searchInput.addEventListener('input', filterLeads);
+</script>
+
+</body>
+</html>
